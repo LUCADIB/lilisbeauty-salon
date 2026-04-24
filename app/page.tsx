@@ -1,3 +1,5 @@
+import MobileMenu from "./components/MobileMenu";
+
 export default function Home() {
   return (
     <main className="bg-black text-white min-h-screen">
@@ -20,13 +22,16 @@ export default function Home() {
           <a href="#" className="hover:text-[#c9a46c] transition">Contact</a>
         </div>
 
-        {/* CTA */}
+        {/* Desktop CTA */}
         <a
           href="#"
-          className="border border-[#c9a46c] text-[#c9a46c] px-4 py-2 rounded-md text-sm hover:bg-[#c9a46c] hover:text-black transition"
+          className="hidden md:block border border-[#c9a46c] text-[#c9a46c] px-4 py-2 rounded-md text-sm hover:bg-[#c9a46c] hover:text-black transition"
         >
           Book Now
         </a>
+
+        {/* Mobile Menu */}
+        <MobileMenu />
       </div>
 
       {/* HERO */}
