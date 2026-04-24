@@ -5,9 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { label: "Inicio", href: "#" },
-  { label: "Servicios", href: "#" },
+  { label: "Servicios", href: "#servicios" },
   { label: "Sobre mí", href: "#" },
-  { label: "Contacto", href: "#" },
+  { label: "Contacto", href: "#contacto" },
 ];
 
 const overlayVariants = {
@@ -98,7 +98,8 @@ export default function MobileMenu() {
             </nav>
 
             <motion.a
-              href="#"
+              href="https://lilisbeautysalon.setmore.com/#about"
+              target="_blank"
               onClick={handleLinkClick}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

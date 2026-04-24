@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import MobileMenu from "./components/MobileMenu";
 
@@ -68,9 +68,30 @@ const services = [
   { src: "/unas.png", label: "Uñas" },
 ];
 
+const testimonials = [
+  {
+    text: "El mejor balayage que me han hecho en Miami. El resultado fue perfecto.",
+    name: "María G.",
+  },
+  {
+    text: "Mis uñas nunca habían quedado tan elegantes. Súper profesional.",
+    name: "Andrea R.",
+  },
+  {
+    text: "Me encantó la atención y el resultado. Volveré sin duda.",
+    name: "Laura P.",
+  },
+  {
+    text: "Cambio total. Entendió exactamente lo que quería.",
+    name: "Sofía M.",
+  },
+];
+
 export default function Home() {
   const [selected, setSelected] = useState<{ src: string; label: string } | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     if (!selected) return;
@@ -98,13 +119,14 @@ export default function Home() {
 
         <div className="hidden md:flex gap-8 text-sm text-white tracking-wide">
           <a href="#" className="hover:text-[#c9a46c] transition">Inicio</a>
-          <a href="#" className="hover:text-[#c9a46c] transition">Servicios</a>
+          <a href="#servicios" className="hover:text-[#c9a46c] transition">Servicios</a>
           <a href="#" className="hover:text-[#c9a46c] transition">Sobre mí</a>
-          <a href="#" className="hover:text-[#c9a46c] transition">Contacto</a>
+          <a href="#contacto" className="hover:text-[#c9a46c] transition">Contacto</a>
         </div>
 
         <a
-          href="#"
+          href="https://lilisbeautysalon.setmore.com/#about"
+          target="_blank"
           className="hidden md:block border border-[#c9a46c] text-[#c9a46c] px-4 py-2 rounded-md text-sm hover:bg-[#c9a46c] hover:text-black transition"
         >
           Reservar
@@ -160,7 +182,8 @@ export default function Home() {
 
           <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-4">
             <motion.a
-              href="#"
+              href="https://lilisbeautysalon.setmore.com/#about"
+              target="_blank"
               whileHover={btnHover}
               transition={{ duration: 0.2 }}
               className="w-full bg-[#c9a46c] text-black px-6 py-3 rounded-md font-medium"
@@ -169,7 +192,7 @@ export default function Home() {
             </motion.a>
 
             <motion.a
-              href="#"
+              href="#servicios"
               whileHover={btnHover}
               transition={{ duration: 0.2 }}
               className="w-full border border-white/70 px-6 py-3 rounded-md"
@@ -222,7 +245,8 @@ export default function Home() {
 
           <motion.div variants={fadeUp} className="mt-8 flex gap-4">
             <motion.a
-              href="#"
+              href="https://lilisbeautysalon.setmore.com/#about"
+              target="_blank"
               whileHover={btnHover}
               transition={{ duration: 0.2 }}
               className="bg-[#c9a46c] text-black px-6 py-3 rounded-md font-medium hover:opacity-90 transition"
@@ -231,7 +255,7 @@ export default function Home() {
             </motion.a>
 
             <motion.a
-              href="#"
+              href="#servicios"
               whileHover={btnHover}
               transition={{ duration: 0.2 }}
               className="border border-white px-6 py-3 rounded-md hover:bg-white hover:text-black transition"
@@ -243,7 +267,7 @@ export default function Home() {
       </section>
 
       {/*===== SERVICIOS - MOBILE STACKING ===== */}
-      <section className="md:hidden bg-black">
+      <section id="servicios" className="md:hidden bg-black">
         <div className="px-4 pt-12 pb-4">
           <h2 className="text-3xl font-serif">
             SERVICIOS
@@ -284,7 +308,7 @@ export default function Home() {
       </section>
 
       {/*===== SERVICIOS - DESKTOP GRID ===== */}
-      <section className="hidden md:block bg-black px-2 md:px-8 py-12">
+      <section id="servicios" className="hidden md:block bg-black px-2 md:px-8 py-12">
         <div className="mb-10">
           <h2 className="text-3xl md:text-5xl font-serif">
             SERVICIOS
@@ -418,78 +442,82 @@ export default function Home() {
     </p>
   </div>
 
-  {/* CONTENEDOR SCROLL */}
-  <motion.div
-    variants={cardContainer}
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true }}
-    className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory"
+  {/* SLIDER */}
+  <div
+    onMouseEnter={() => setIsHovered(true)}
+    onMouseLeave={() => setIsHovered(false)}
+    className="overflow-hidden"
   >
+    <motion.div
+      drag="x"
+      dragConstraints={{ left: -2000, right: 0 }}
+      dragElastic={0.05}
+      onDragStart={() => setIsDragging(true)}
+      onDragEnd={() => setIsDragging(false)}
+      animate={
+        isHovered || isDragging
+          ? { x: 0 }
+          : {
+              x: [0, -1920],
+            }
+      }
+      transition={
+        isHovered || isDragging
+          ? { duration: 0 }
+          : {
+              x: {
+                duration: 45,
+                ease: "linear",
+                repeat: Infinity,
+                repeatType: "loop",
+              },
+            }
+      }
+      className="flex gap-4"
+    >
+      {[
+        ...testimonials,
+        ...testimonials,
+        ...testimonials,
+      ].map((t, i) => (
+        <div
+          key={i}
+          className="
+            min-w-[320px] md:min-w-[420px] max-w-[420px]
+            bg-[#0a0a0a]
+            border border-white/10
+            rounded-2xl
+            p-6
+            flex flex-col justify-between
+            flex-shrink-0
+          "
+        >
+          {/* TEXTO */}
+          <p className="text-white text-lg md:text-xl leading-relaxed">
+            “{t.text}”
+          </p>
 
-    {[
-      {
-        text: "El mejor balayage que me han hecho en Miami. El resultado fue perfecto.",
-        name: "María G.",
-      },
-      {
-        text: "Mis uñas nunca habían quedado tan elegantes. Súper profesional.",
-        name: "Andrea R.",
-      },
-      {
-        text: "Me encantó la atención y el resultado. Volveré sin duda.",
-        name: "Laura P.",
-      },
-      {
-        text: "Cambio total. Entendió exactamente lo que quería.",
-        name: "Sofía M.",
-      },
-    ].map((t, i) => (
+          {/* FOOTER */}
+          <div className="mt-6 flex items-center justify-between">
+            <span className="text-[#c9a46c] text-sm">
+              {t.name}
+            </span>
 
-      <motion.div
-        key={i}
-        variants={cardReveal}
-        className="
-          min-w-[85%] md:min-w-[32%]
-          snap-center
-          bg-[#0a0a0a]
-          border border-white/10
-          rounded-2xl
-          p-6
-          flex flex-col justify-between
-        "
-      >
-
-        {/* TEXTO */}
-        <p className="text-white text-lg md:text-xl leading-relaxed">
-          “{t.text}”
-        </p>
-
-        {/* FOOTER */}
-        <div className="mt-6 flex items-center justify-between">
-
-          <span className="text-[#c9a46c] text-sm">
-            {t.name}
-          </span>
-
-          {/* ESTRELLAS */}
-          <div className="flex gap-1 text-[#c9a46c] text-sm">
-            ★ ★ ★ ★ ★
+            {/* ESTRELLAS */}
+            <div className="flex gap-1 text-[#c9a46c] text-sm">
+              ★ ★ ★ ★ ★
+            </div>
           </div>
-
         </div>
-
-      </motion.div>
-
-    ))}
-
-  </motion.div>
+      ))}
+    </motion.div>
+  </div>
 
 </section>
 
 
 {/* ===== CTA FINAL + UBICACIÓN ===== */}
-<section className="bg-black px-4 md:px-16 py-24 border-t border-white/10">
+<section id="contacto" className="bg-black px-4 md:px-16 py-24 border-t border-white/10">
 
   <div className="grid md:grid-cols-2 gap-16 items-center">
 
@@ -615,7 +643,7 @@ export default function Home() {
 </section>
 
 {/* ===== FOOTER ===== */}
-<footer className="bg-black px-4 md:px-16 py-12 border-t border-white/10">
+<footer className="bg-black px-4 md:px-16 py-8 border-t border-white/10">
 
   <div className="flex flex-col md:flex-row justify-between gap-10">
 
