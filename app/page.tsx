@@ -70,6 +70,7 @@ const services = [
 
 export default function Home() {
   const [selected, setSelected] = useState<{ src: string; label: string } | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
 
   useEffect(() => {
     if (!selected) return;
@@ -256,7 +257,7 @@ export default function Home() {
           {services.map((s, i) => (
             <div
               key={s.label}
-              className="sticky top-0 h-screen flex items-center justify-center px-4"
+              className="sticky top-0 h-screen flex items-center justify-center px-2"
               style={{ zIndex: 10 + i }}
             >
               <motion.div
@@ -265,7 +266,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, ease: "easeOut" as const }}
                 onClick={() => setSelected(s)}
-                className="relative w-full h-[82vh] overflow-hidden rounded-3xl cursor-pointer"
+                className="relative w-full h-[82vh] overflow-hidden rounded-3xl cursor-pointer border border-[#c9a46c]/90"
               >
                 <img
                   src={s.src}
@@ -321,23 +322,114 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* LIGHTBOX */}
-      {selected && (
-        <div
-          onClick={() => setSelected(null)}
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
-        >
-          <div className="relative flex flex-col items-center gap-4">
-            <img
-              src={selected.src}
-              className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg"
-            />
-            <span className="text-white text-sm tracking-wide bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-md border border-white/10">
-              {selected.label}
-            </span>
+      {/* RESULTADOS */}
+
+      <section className="bg-black px-2 md:px-8 py-10">
+
+  {/* HEADER */}
+  <div className="mb-12 text-center md:text-left">
+    <h2 className="text-3xl md:text-5xl font-serif">
+      Resultados
+    </h2>
+    <p className="text-[#c9a46c] mt-3 text-sm md:text-base">
+      Transformaciones reales en video
+    </p>
+  </div>
+
+  {/* GRID */}
+  <div className="grid grid-cols-2 md:grid-cols-4 gap-[6px]">
+
+    {[
+      "/videos/1.mp4",
+      "/videos/2.mp4",
+      "/videos/3.mp4",
+      "/videos/4.mp4",
+      "/videos/5.mp4",
+      "/videos/6.mp4",
+    ].map((src, i) => (
+      <div
+        key={i}
+        onClick={() => setSelectedVideo(src)}
+        className="mb-[4px] relative group cursor-pointer overflow-hidden rounded-xl"
+      >
+
+        {/* VIDEO */}
+        <div className="relative md:aspect-[4/5] overflow-hidden rounded-xl">
+  <video
+    src={src}
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="
+      w-full h-full object-cover
+      transition duration-700 ease-out
+      group-hover:scale-105
+    "
+  />
+</div>
+        {/* HOVER OVERLAY SUTIL */}
+        <div className="
+          absolute inset-0
+          bg-black/0 group-hover:bg-black/20
+          transition duration-500
+        " />
+
+        {/* ICONO PLAY */}
+        <div className="
+          absolute inset-0 flex items-center justify-center
+          opacity-0 group-hover:opacity-100
+          transition duration-500
+        ">
+          <div className="
+            w-12 h-12 rounded-full
+            bg-white/10 backdrop-blur-md
+            flex items-center justify-center
+            border border-white/20
+          ">
+            <span className="text-white text-lg">▶</span>
           </div>
         </div>
-      )}
+
+      </div>
+    ))}
+
+  </div>
+
+</section>
+
+    {/* LIGHTBOX IMAGEN */}
+{selected && (
+  <div
+    onClick={() => setSelected(null)}
+    className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
+  >
+    <div className="relative flex flex-col items-center gap-4">
+      <img
+        src={selected.src}
+        className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg"
+      />
+      <span className="text-white text-sm tracking-wide bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-md border border-white/10">
+        {selected.label}
+      </span>
+    </div>
+  </div>
+)}
+
+{/* LIGHTBOX VIDEO */}
+{selectedVideo && (
+  <div
+    className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center"
+    onClick={() => setSelectedVideo(null)}
+  >
+    <video
+      src={selectedVideo}
+      controls
+      autoPlay
+      className="max-w-[90%] max-h-[90%] rounded-xl"
+    />
+  </div>
+)}
     </main>
   );
 }
