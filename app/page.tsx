@@ -203,6 +203,125 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </section>
+      
+      {/*===== SERVICIOS ===== */}
+
+      <section className="bg-black px-2 md:px-8 py-12">
+
+  {/* TITULO */}
+  <div className="mb-10">
+    <h2 className="text-3xl md:text-5xl font-serif">
+      SERVICIOS
+    </h2>
+    <p className="text-[#c9a46c] mt-2">
+      Experiencia premium para realzar tu belleza
+    </p>
+  </div>
+
+  {/* GRID */}
+  <div className="columns-2 md:columns-4 gap-2 space-y-3">
+
+    {/* CARD */}
+    <div className="relative group overflow-hidden rounded-2xl">
+      <img
+        src="/highlights.png"
+        className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+      />
+
+     {/* ETIQUETA */}
+  <div className="absolute bottom-4 left-4">
+    <span className="
+      px-4 py-1.5
+      rounded-full
+      text-sm
+      font-medium
+      text-white
+      bg-black/60
+      backdrop-blur-md
+      border border-white/10
+    ">
+      Highlights
+    </span>
+  </div>
+    </div>
+
+    {/* CARD */}
+    <div className="relative group overflow-hidden rounded-2xl">
+      <img
+        src="/alisado.png"
+        className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+      />
+
+      {/* ETIQUETA */}
+  <div className="absolute bottom-4 left-4">
+    <span className="
+      px-4 py-1.5
+      rounded-full
+      text-sm
+      font-medium
+      text-white
+      bg-black/60
+      backdrop-blur-md
+      border border-white/10
+    ">
+      Alisado
+    </span>
+  </div>
+    </div>
+
+    {/* CARD */}
+    <div className="relative group overflow-hidden rounded-2xl">
+      <img
+        src="/color.png"
+        className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+      />
+
+      {/* ETIQUETA */}
+  <div className="absolute bottom-4 left-4">
+    <span className="
+      px-4 py-1.5
+      rounded-full
+      text-sm
+      font-medium
+      text-white
+      bg-black/60
+      backdrop-blur-md
+      border border-white/10
+    ">
+      Color & Balayage
+    </span>
+  </div>
+    </div>
+
+    {/* CARD */}
+    <div className="relative group overflow-hidden rounded-2xl">
+      <img
+        src="/unas.png"
+        className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+      />
+
+     {/* ETIQUETA */}
+  <div className="absolute bottom-4 left-4">
+    <span className="
+      px-4 py-1.5
+      rounded-full
+      text-sm
+      font-medium
+      text-white
+      bg-black/60
+      backdrop-blur-md
+      border border-white/10
+    ">
+      Uñas
+    </span>
+  </div>
+    </div>
+
+  </div>
+
+</section>
+
+
     </main>
   );
 }
