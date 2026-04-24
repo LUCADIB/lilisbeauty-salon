@@ -114,13 +114,12 @@ export default function Home() {
         <img
           src="/logo.png"
           alt="logo"
-          className="h-8 md:h-10 object-contain"
+          className="h-10 md:h-14 object-contain"
         />
 
         <div className="hidden md:flex gap-8 text-sm text-white tracking-wide">
           <a href="#" className="hover:text-[#c9a46c] transition">Inicio</a>
           <a href="#servicios" className="hover:text-[#c9a46c] transition">Servicios</a>
-          <a href="#" className="hover:text-[#c9a46c] transition">Sobre mí</a>
           <a href="#contacto" className="hover:text-[#c9a46c] transition">Contacto</a>
         </div>
 
@@ -173,7 +172,7 @@ export default function Home() {
           </motion.h1>
 
           <motion.p variants={fadeUp} className="italic text-[#c9a46c] mt-2 text-lg">
-            Confianza que perdura
+            Lili’s Beauty Salon
           </motion.p>
 
           <motion.p variants={fadeUp} className="text-gray-300 mt-5 text-sm leading-relaxed">
@@ -236,7 +235,7 @@ export default function Home() {
           </motion.h1>
 
           <motion.p variants={fadeUp} className="italic text-[#c9a46c] mt-2 text-lg">
-            Confianza que perdura
+            Lili’s Beauty Salon
           </motion.p>
 
           <motion.p variants={fadeUp} className="text-gray-300 mt-6">
@@ -266,14 +265,17 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {/* ANCLA SERVICIOS */}
+      <div id="servicios" />
+
       {/*===== SERVICIOS - MOBILE STACKING ===== */}
-      <section id="servicios" className="md:hidden bg-black">
-        <div className="px-4 pt-12 pb-4">
+      <section className="md:hidden bg-black">
+        <div className="px-4 pt-12 pb-4 text-center">
           <h2 className="text-3xl font-serif">
-            SERVICIOS
+            Servicios
           </h2>
-          <p className="text-[#c9a46c] mt-2">
-            Experiencia premium para realzar tu belleza
+          <p className="italic text-[#c9a46c] mt-2">
+            Servicios de alto nivel en color, balayage y uñas, diseñados para resaltar tu estilo con precisión y elegancia.
           </p>
         </div>
 
@@ -308,13 +310,13 @@ export default function Home() {
       </section>
 
       {/*===== SERVICIOS - DESKTOP GRID ===== */}
-      <section id="servicios" className="hidden md:block bg-black px-2 md:px-8 py-12">
+      <section className="hidden md:block bg-black px-2 md:px-8 py-12">
         <div className="mb-10">
           <h2 className="text-3xl md:text-5xl font-serif">
-            SERVICIOS
+            Servicios
           </h2>
-          <p className="text-[#c9a46c] mt-2">
-            Experiencia premium para realzar tu belleza
+          <p className="italic text-[#c9a46c] mt-2">
+            Servicios de alto nivel en color, balayage y uñas, diseñados para resaltar tu estilo con precisión y elegancia.
           </p>
         </div>
 
@@ -355,8 +357,8 @@ export default function Home() {
     <h2 className="text-3xl md:text-5xl font-serif">
       Resultados
     </h2>
-    <p className="text-[#c9a46c] mt-3 text-sm md:text-base">
-      Transformaciones reales en video
+    <p className="italic text-[#c9a46c] mt-3 text-sm md:text-base">
+      Transformaciones reales donde cada detalle cuenta. Resultados que elevan la confianza y marcan la diferencia.
     </p>
   </div>
 
@@ -437,8 +439,8 @@ export default function Home() {
     <h2 className="text-3xl md:text-5xl font-serif">
       Testimonios
     </h2>
-    <p className="text-[#c9a46c] mt-3 text-sm md:text-base">
-      Lo que dicen nuestras clientas
+    <p className="italic text-[#c9a46c] mt-3 text-sm md:text-base">
+      La confianza de nuestras clientas es nuestro mayor respaldo. Historias reales, resultados que hablan.
     </p>
   </div>
 
@@ -652,7 +654,7 @@ export default function Home() {
       <img
         src="/logo.png"
         alt="logo"
-        className="h-8 mb-4"
+        className="h-10 md:h-14 mb-4"
       />
 
       <p className="text-gray-400 text-sm leading-relaxed">
@@ -666,7 +668,6 @@ export default function Home() {
 
       <a href="#" className="hover:text-[#c9a46c] transition">Inicio</a>
       <a href="#" className="hover:text-[#c9a46c] transition">Servicios</a>
-      <a href="#" className="hover:text-[#c9a46c] transition">Sobre mí</a>
       <a href="#" className="hover:text-[#c9a46c] transition">Contacto</a>
     </div>
 
