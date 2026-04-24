@@ -4,10 +4,10 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { label: "Home", href: "#" },
-  { label: "Services", href: "#" },
-  { label: "About", href: "#" },
-  { label: "Contact", href: "#" },
+  { label: "Inicio", href: "#" },
+  { label: "Servicios", href: "#" },
+  { label: "Sobre mí", href: "#" },
+  { label: "Contacto", href: "#" },
 ];
 
 const overlayVariants = {
@@ -105,7 +105,7 @@ export default function MobileMenu() {
               transition={{ delay: 0.35, duration: 0.3, ease: "easeOut" }}
               className="mt-12 border border-[#c9a46c] text-[#c9a46c] px-8 py-3 rounded-md text-lg hover:bg-[#c9a46c] hover:text-black transition-all duration-300"
             >
-              Book Now
+              Reservar
             </motion.a>
           </motion.div>
         )}

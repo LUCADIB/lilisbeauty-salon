@@ -97,17 +97,17 @@ export default function Home() {
         />
 
         <div className="hidden md:flex gap-8 text-sm text-white tracking-wide">
-          <a href="#" className="hover:text-[#c9a46c] transition">Home</a>
-          <a href="#" className="hover:text-[#c9a46c] transition">Services</a>
-          <a href="#" className="hover:text-[#c9a46c] transition">About</a>
-          <a href="#" className="hover:text-[#c9a46c] transition">Contact</a>
+          <a href="#" className="hover:text-[#c9a46c] transition">Inicio</a>
+          <a href="#" className="hover:text-[#c9a46c] transition">Servicios</a>
+          <a href="#" className="hover:text-[#c9a46c] transition">Sobre mí</a>
+          <a href="#" className="hover:text-[#c9a46c] transition">Contacto</a>
         </div>
 
         <a
           href="#"
           className="hidden md:block border border-[#c9a46c] text-[#c9a46c] px-4 py-2 rounded-md text-sm hover:bg-[#c9a46c] hover:text-black transition"
         >
-          Book Now
+          Reservar
         </a>
 
         <MobileMenu />
@@ -147,15 +147,15 @@ export default function Home() {
           </motion.p>
 
           <motion.h1 variants={fadeUp} className="text-4xl font-serif leading-tight">
-            BROWS THAT <br /> EMPOWER
+            BELLEZA QUE <br /> TRANSFORMA
           </motion.h1>
 
           <motion.p variants={fadeUp} className="italic text-[#c9a46c] mt-2 text-lg">
-            confidence that lasts
+            Confianza que perdura
           </motion.p>
 
           <motion.p variants={fadeUp} className="text-gray-300 mt-5 text-sm leading-relaxed">
-            Expert microblading and beauty services designed to enhance your natural beauty.
+            Especialista en color, balayage y uñas, creando resultados únicos que realzan tu estilo y personalidad.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-4">
@@ -165,7 +165,7 @@ export default function Home() {
               transition={{ duration: 0.2 }}
               className="w-full bg-[#c9a46c] text-black px-6 py-3 rounded-md font-medium"
             >
-              Book Now
+              Reservar ahora
             </motion.a>
 
             <motion.a
@@ -174,7 +174,7 @@ export default function Home() {
               transition={{ duration: 0.2 }}
               className="w-full border border-white/70 px-6 py-3 rounded-md"
             >
-              Services
+              Ver servicios
             </motion.a>
           </motion.div>
         </motion.div>
@@ -209,15 +209,15 @@ export default function Home() {
           </motion.p>
 
           <motion.h1 variants={fadeUp} className="text-4xl md:text-7xl font-serif leading-tight">
-            BROWS THAT <br /> EMPOWER
+            BELLEZA QUE <br /> TRANSFORMA
           </motion.h1>
 
           <motion.p variants={fadeUp} className="italic text-[#c9a46c] mt-2 text-lg">
-            confidence that lasts
+            Confianza que perdura
           </motion.p>
 
           <motion.p variants={fadeUp} className="text-gray-300 mt-6">
-            Expert microblading and beauty services designed to enhance your natural beauty.
+            Especialista en color, balayage y uñas, creando resultados únicos que realzan tu estilo y personalidad.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8 flex gap-4">
@@ -227,7 +227,7 @@ export default function Home() {
               transition={{ duration: 0.2 }}
               className="bg-[#c9a46c] text-black px-6 py-3 rounded-md font-medium hover:opacity-90 transition"
             >
-              Book Now
+              Reservar ahora
             </motion.a>
 
             <motion.a
@@ -236,7 +236,7 @@ export default function Home() {
               transition={{ duration: 0.2 }}
               className="border border-white px-6 py-3 rounded-md hover:bg-white hover:text-black transition"
             >
-              Services
+              Ver servicios
             </motion.a>
           </motion.div>
         </motion.div>
@@ -404,6 +404,289 @@ export default function Home() {
   </motion.div>
 
 </section>
+
+{/* ===== TESTIMONIOS ===== */}
+<section className="bg-black px-2 md:px-8 py-20">
+
+  {/* HEADER */}
+  <div className="mb-12 text-center md:text-left">
+    <h2 className="text-3xl md:text-5xl font-serif">
+      Testimonios
+    </h2>
+    <p className="text-[#c9a46c] mt-3 text-sm md:text-base">
+      Lo que dicen nuestras clientas
+    </p>
+  </div>
+
+  {/* CONTENEDOR SCROLL */}
+  <motion.div
+    variants={cardContainer}
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true }}
+    className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory"
+  >
+
+    {[
+      {
+        text: "El mejor balayage que me han hecho en Miami. El resultado fue perfecto.",
+        name: "María G.",
+      },
+      {
+        text: "Mis uñas nunca habían quedado tan elegantes. Súper profesional.",
+        name: "Andrea R.",
+      },
+      {
+        text: "Me encantó la atención y el resultado. Volveré sin duda.",
+        name: "Laura P.",
+      },
+      {
+        text: "Cambio total. Entendió exactamente lo que quería.",
+        name: "Sofía M.",
+      },
+    ].map((t, i) => (
+
+      <motion.div
+        key={i}
+        variants={cardReveal}
+        className="
+          min-w-[85%] md:min-w-[32%]
+          snap-center
+          bg-[#0a0a0a]
+          border border-white/10
+          rounded-2xl
+          p-6
+          flex flex-col justify-between
+        "
+      >
+
+        {/* TEXTO */}
+        <p className="text-white text-lg md:text-xl leading-relaxed">
+          “{t.text}”
+        </p>
+
+        {/* FOOTER */}
+        <div className="mt-6 flex items-center justify-between">
+
+          <span className="text-[#c9a46c] text-sm">
+            {t.name}
+          </span>
+
+          {/* ESTRELLAS */}
+          <div className="flex gap-1 text-[#c9a46c] text-sm">
+            ★ ★ ★ ★ ★
+          </div>
+
+        </div>
+
+      </motion.div>
+
+    ))}
+
+  </motion.div>
+
+</section>
+
+
+{/* ===== CTA FINAL + UBICACIÓN ===== */}
+<section className="bg-black px-4 md:px-16 py-24 border-t border-white/10">
+
+  <div className="grid md:grid-cols-2 gap-16 items-center">
+
+    {/* ===== LADO IZQUIERDO (CTA) ===== */}
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+    >
+
+      <motion.h2
+        variants={fadeUp}
+        className="text-3xl md:text-5xl font-serif leading-tight"
+      >
+        Agenda tu cita <br /> hoy mismo
+      </motion.h2>
+
+      <motion.p
+        variants={fadeUp}
+        className="text-gray-300 mt-6 max-w-md"
+      >
+        Vive una experiencia personalizada en color, balayage y uñas, diseñada para resaltar tu estilo y confianza.
+      </motion.p>
+
+      {/* BOTONES */}
+      <motion.div
+        variants={fadeUp}
+        className="mt-8 flex flex-col sm:flex-row gap-4"
+      >
+
+        {/* RESERVAR */}
+        <motion.a
+          href="https://lilisbeautysalon.setmore.com/#about"
+          target="_blank"
+          whileHover={btnHover}
+          transition={{ duration: 0.2 }}
+          className="bg-[#c9a46c] text-black px-8 py-4 rounded-md font-medium text-center"
+        >
+          Reservar ahora
+        </motion.a>
+
+        {/* WHATSAPP */}
+        <motion.a
+          href="https://wa.me/17868007144"
+          target="_blank"
+          whileHover={btnHover}
+          transition={{ duration: 0.2 }}
+          className="border border-white px-8 py-4 rounded-md text-center"
+        >
+          WhatsApp
+        </motion.a>
+
+      </motion.div>
+
+      {/* REDES */}
+      <motion.div
+        variants={fadeUp}
+        className="mt-10 flex gap-6 text-sm text-gray-400"
+      >
+        <a
+          href="https://www.instagram.com/lilinails_hair"
+          target="_blank"
+          className="hover:text-[#c9a46c] transition"
+        >
+          Instagram
+        </a>
+
+        <a
+          href="https://www.facebook.com/profile.php?id=100083239279182"
+          target="_blank"
+          className="hover:text-[#c9a46c] transition"
+        >
+          Facebook
+        </a>
+      </motion.div>
+
+    </motion.div>
+
+    {/* ===== LADO DERECHO (INFO + MAPA) ===== */}
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden"
+    >
+
+      {/* MAPA */}
+      <iframe
+        src="https://www.google.com/maps?q=3201+North+Miami+Ave,+suite+27,+Miami,+FL,+33127&output=embed"
+        className="w-full h-[250px] md:h-[300px] border-0"
+        loading="lazy"
+      />
+
+      {/* INFO */}
+      <div className="p-6 space-y-4">
+
+        <div>
+          <p className="text-[#c9a46c] text-sm">Ubicación</p>
+          <p className="text-white text-sm">
+            3201 North Miami Ave, suite 27<br />
+            Miami, FL 33127
+          </p>
+        </div>
+
+        <div>
+          <p className="text-[#c9a46c] text-sm">Teléfono</p>
+          <a
+            href="tel:+17868007144"
+            className="text-white text-sm hover:text-[#c9a46c]"
+          >
+            +1 786-800-7144
+          </a>
+        </div>
+
+      </div>
+
+    </motion.div>
+
+  </div>
+
+</section>
+
+{/* ===== FOOTER ===== */}
+<footer className="bg-black px-4 md:px-16 py-12 border-t border-white/10">
+
+  <div className="flex flex-col md:flex-row justify-between gap-10">
+
+    {/* LOGO + DESCRIPCIÓN */}
+    <div className="max-w-sm">
+      <img
+        src="/logo.png"
+        alt="logo"
+        className="h-8 mb-4"
+      />
+
+      <p className="text-gray-400 text-sm leading-relaxed">
+        Especialista en color, balayage y uñas, ofreciendo resultados elegantes y personalizados en Miami.
+      </p>
+    </div>
+
+    {/* LINKS */}
+    <div className="flex flex-col gap-3 text-sm text-gray-400">
+      <span className="text-white mb-2">Navegación</span>
+
+      <a href="#" className="hover:text-[#c9a46c] transition">Inicio</a>
+      <a href="#" className="hover:text-[#c9a46c] transition">Servicios</a>
+      <a href="#" className="hover:text-[#c9a46c] transition">Sobre mí</a>
+      <a href="#" className="hover:text-[#c9a46c] transition">Contacto</a>
+    </div>
+
+    {/* CONTACTO */}
+    <div className="flex flex-col gap-3 text-sm text-gray-400">
+      <span className="text-white mb-2">Contacto</span>
+
+      <a
+        href="tel:+17868007144"
+        className="hover:text-[#c9a46c] transition"
+      >
+        +1 786-800-7144
+      </a>
+
+      <a
+        href="https://wa.me/17868007144"
+        target="_blank"
+        className="hover:text-[#c9a46c] transition"
+      >
+        WhatsApp
+      </a>
+
+      <a
+        href="https://www.instagram.com/lilinails_hair"
+        target="_blank"
+        className="hover:text-[#c9a46c] transition"
+      >
+        Instagram
+      </a>
+
+      <a
+        href="https://www.facebook.com/profile.php?id=100083239279182"
+        target="_blank"
+        className="hover:text-[#c9a46c] transition"
+      >
+        Facebook
+      </a>
+
+    </div>
+
+  </div>
+
+  {/* LINEA FINAL */}
+  <div className="mt-10 pt-6 border-t border-white/10 text-center text-xs text-gray-500">
+    © {new Date().getFullYear()} Lilis Beauty Salon. Todos los derechos reservados.
+  </div>
+
+</footer>
 
     {/* LIGHTBOX IMAGEN */}
 {selected && (
