@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import MobileMenu from "./components/MobileMenu";
 
@@ -42,7 +43,43 @@ const imgReveal = {
 
 const btnHover = { scale: 1.05, filter: "brightness(1.15)" };
 
+const cardContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const cardReveal = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" as const },
+  },
+};
+
+const services = [
+  { src: "/highlights.png", label: "Highlights" },
+  { src: "/alisado.png", label: "Alisado" },
+  { src: "/color.png", label: "Color & Balayage" },
+  { src: "/unas.png", label: "Uñas" },
+];
+
 export default function Home() {
+  const [selected, setSelected] = useState<{ src: string; label: string } | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [selected]);
+
   return (
     <main className="bg-black text-white min-h-screen">
       {/* NAVBAR */}
@@ -203,125 +240,63 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </section>
-      
+
       {/*===== SERVICIOS ===== */}
-
       <section className="bg-black px-2 md:px-8 py-12">
+        <div className="mb-10">
+          <h2 className="text-3xl md:text-5xl font-serif">
+            SERVICIOS
+          </h2>
+          <p className="text-[#c9a46c] mt-2">
+            Experiencia premium para realzar tu belleza
+          </p>
+        </div>
 
-  {/* TITULO */}
-  <div className="mb-10">
-    <h2 className="text-3xl md:text-5xl font-serif">
-      SERVICIOS
-    </h2>
-    <p className="text-[#c9a46c] mt-2">
-      Experiencia premium para realzar tu belleza
-    </p>
-  </div>
+        <motion.div
+          variants={cardContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="columns-1 md:columns-4 gap-2 space-y-3"
+        >
+          {services.map((s) => (
+            <motion.div
+              key={s.label}
+              variants={cardReveal}
+              onClick={() => setSelected(s)}
+              className="relative group overflow-hidden rounded-2xl cursor-pointer"
+            >
+              <img
+                src={s.src}
+                className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+              />
+              <div className="absolute bottom-4 left-4">
+                <span className="px-4 py-1.5 rounded-full text-sm font-medium text-white bg-black/60 backdrop-blur-md border border-white/10">
+                  {s.label}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
 
-  {/* GRID */}
-  <div className="columns-2 md:columns-4 gap-2 space-y-3">
-
-    {/* CARD */}
-    <div className="relative group overflow-hidden rounded-2xl">
-      <img
-        src="/highlights.png"
-        className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-      />
-
-     {/* ETIQUETA */}
-  <div className="absolute bottom-4 left-4">
-    <span className="
-      px-4 py-1.5
-      rounded-full
-      text-sm
-      font-medium
-      text-white
-      bg-black/60
-      backdrop-blur-md
-      border border-white/10
-    ">
-      Highlights
-    </span>
-  </div>
-    </div>
-
-    {/* CARD */}
-    <div className="relative group overflow-hidden rounded-2xl">
-      <img
-        src="/alisado.png"
-        className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-      />
-
-      {/* ETIQUETA */}
-  <div className="absolute bottom-4 left-4">
-    <span className="
-      px-4 py-1.5
-      rounded-full
-      text-sm
-      font-medium
-      text-white
-      bg-black/60
-      backdrop-blur-md
-      border border-white/10
-    ">
-      Alisado
-    </span>
-  </div>
-    </div>
-
-    {/* CARD */}
-    <div className="relative group overflow-hidden rounded-2xl">
-      <img
-        src="/color.png"
-        className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-      />
-
-      {/* ETIQUETA */}
-  <div className="absolute bottom-4 left-4">
-    <span className="
-      px-4 py-1.5
-      rounded-full
-      text-sm
-      font-medium
-      text-white
-      bg-black/60
-      backdrop-blur-md
-      border border-white/10
-    ">
-      Color & Balayage
-    </span>
-  </div>
-    </div>
-
-    {/* CARD */}
-    <div className="relative group overflow-hidden rounded-2xl">
-      <img
-        src="/unas.png"
-        className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-      />
-
-     {/* ETIQUETA */}
-  <div className="absolute bottom-4 left-4">
-    <span className="
-      px-4 py-1.5
-      rounded-full
-      text-sm
-      font-medium
-      text-white
-      bg-black/60
-      backdrop-blur-md
-      border border-white/10
-    ">
-      Uñas
-    </span>
-  </div>
-    </div>
-
-  </div>
-
-</section>
-
-
+      {/* LIGHTBOX */}
+      {selected && (
+        <div
+          onClick={() => setSelected(null)}
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
+        >
+          <div className="relative flex flex-col items-center gap-4">
+            <img
+              src={selected.src}
+              className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg"
+            />
+            <span className="text-white text-sm tracking-wide bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-md border border-white/10">
+              {selected.label}
+            </span>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
