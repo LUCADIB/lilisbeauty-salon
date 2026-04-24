@@ -241,8 +241,49 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/*===== SERVICIOS ===== */}
-      <section className="bg-black px-2 md:px-8 py-12">
+      {/*===== SERVICIOS - MOBILE STACKING ===== */}
+      <section className="md:hidden bg-black">
+        <div className="px-4 pt-12 pb-4">
+          <h2 className="text-3xl font-serif">
+            SERVICIOS
+          </h2>
+          <p className="text-[#c9a46c] mt-2">
+            Experiencia premium para realzar tu belleza
+          </p>
+        </div>
+
+        <div className="relative">
+          {services.map((s, i) => (
+            <div
+              key={s.label}
+              className="sticky top-0 h-screen flex items-center justify-center px-4"
+              style={{ zIndex: 10 + i }}
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, ease: "easeOut" as const }}
+                onClick={() => setSelected(s)}
+                className="relative w-full h-[82vh] overflow-hidden rounded-3xl cursor-pointer"
+              >
+                <img
+                  src={s.src}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute bottom-4 left-4">
+                  <span className="px-4 py-1.5 rounded-full text-sm font-medium text-white bg-black/60 backdrop-blur-md border border-white/10">
+                    {s.label}
+                  </span>
+                </div>
+              </motion.div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/*===== SERVICIOS - DESKTOP GRID ===== */}
+      <section className="hidden md:block bg-black px-2 md:px-8 py-12">
         <div className="mb-10">
           <h2 className="text-3xl md:text-5xl font-serif">
             SERVICIOS
@@ -257,7 +298,7 @@ export default function Home() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="columns-1 md:columns-4 gap-2 space-y-3"
+          className="columns-2 md:columns-4 gap-2 space-y-3"
         >
           {services.map((s) => (
             <motion.div
