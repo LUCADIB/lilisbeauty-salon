@@ -337,7 +337,13 @@ export default function Home() {
   </div>
 
   {/* GRID */}
-  <div className="grid grid-cols-2 md:grid-cols-4 gap-[6px]">
+  <motion.div
+    variants={cardContainer}
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true }}
+    className="grid grid-cols-2 md:grid-cols-4 gap-[6px]"
+  >
 
     {[
       "/videos/1.mp4",
@@ -347,8 +353,9 @@ export default function Home() {
       "/videos/5.mp4",
       "/videos/6.mp4",
     ].map((src, i) => (
-      <div
+      <motion.div
         key={i}
+        variants={cardReveal}
         onClick={() => setSelectedVideo(src)}
         className="mb-[4px] relative group cursor-pointer overflow-hidden rounded-xl"
       >
@@ -391,10 +398,10 @@ export default function Home() {
           </div>
         </div>
 
-      </div>
+      </motion.div>
     ))}
 
-  </div>
+  </motion.div>
 
 </section>
 
